@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KijHub | เข้าสู่ระบบผู้ดูแล</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="brand"><div class="logo">KH</div><h1>KijHub</h1><p>พื้นที่สำหรับผู้ดูแลระบบ</p></section>
+    <section class="panel admin-login-panel">
+      <p class="eyebrow">ADMINISTRATOR ACCESS</p>
+      <h2>เข้าสู่ระบบผู้ดูแลระบบ</h2>
+      <p class="muted">กรุณาใช้บัญชีผู้ดูแลที่ได้รับการกำหนดสิทธิ์ใน Supabase</p>
+      <form id="adminLoginForm">
+        <label>อีเมลผู้ดูแลระบบ<input id="adminEmail" type="email" required autocomplete="username" placeholder="กรอกอีเมลผู้ดูแล"></label>
+        <label>รหัสผ่าน<input id="adminPassword" type="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน"></label>
+        <button class="primary" type="submit">เข้าสู่ระบบแอดมิน</button>
+      </form>
+      <p id="adminMessage" class="message" role="status" aria-live="polite"></p>
+      <div class="admin-login-links"><a href="index.html">กลับหน้าล็อกอินนักศึกษา</a></div>
+    </section>
+  </main>
+  <script type="module" src="admin-login.js"></script>
+</body></html>
