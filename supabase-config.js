@@ -1,3 +1,3 @@
-// ใส่ค่า Project URL และ Publishable key จาก Supabase Dashboard > Project Settings > API Keys
-export const SUPABASE_URL = 'https://qqicimdamjkyqydifyzr.supabase.co';
-export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_z22G1qw7HlPJ8GB37spPHw_khnMwRSM';
+// ใช้ค่าโปรเจกต์ KijHub เดิม และ Publishable key เท่านั้น ห้ามใส่ service_role key ในไฟล์นี้
+const SUPABASE_URL = 'https://qqicimdamjkyqydifyzr.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_z22G1qw7HlPJ8GB37spPHw_khnMwRSM';

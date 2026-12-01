@@ -1,24 +1,47 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>KijHub | เข้าสู่ระบบผู้ดูแล</title><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เข้าสู่ระบบผู้ดูแลระบบ | KijHub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 </head>
 <body>
-  <main class="auth-wrap">
-    <section class="brand"><div class="logo">KH</div><h1>KijHub</h1><p>พื้นที่สำหรับผู้ดูแลระบบ</p></section>
-    <section class="panel admin-login-panel">
-      <p class="eyebrow">ADMINISTRATOR ACCESS</p>
-      <h2>เข้าสู่ระบบผู้ดูแลระบบ</h2>
-      <p class="muted">กรุณาใช้บัญชีผู้ดูแลที่ได้รับการกำหนดสิทธิ์ใน Supabase</p>
-      <form id="adminLoginForm">
-        <label>อีเมลผู้ดูแลระบบ<input id="adminEmail" type="email" required autocomplete="username" placeholder="กรอกอีเมลผู้ดูแล"></label>
-        <label>รหัสผ่าน<input id="adminPassword" type="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน"></label>
-        <button class="primary" type="submit">เข้าสู่ระบบแอดมิน</button>
-      </form>
-      <p id="adminMessage" class="message" role="status" aria-live="polite"></p>
-      <div class="admin-login-links"><a href="index.html">กลับหน้าล็อกอินนักศึกษา</a></div>
-    </section>
+  <main class="login-card">
+    <h1>KijHub</h1><h2>เข้าสู่ระบบผู้ดูแลระบบ</h2>
+    <form id="adminLogin">
+      <label for="username">ชื่อผู้ใช้</label>
+      <input id="username" name="username" autocomplete="username" required placeholder="ชื่อผู้ใช้แอดมิน">
+      <label for="password">รหัสผ่าน</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="รหัสผ่าน">
+      <button type="submit">เข้าสู่ระบบ</button>
+      <p id="message" role="status"></p>
+    </form>
+    <a href="index.html">กลับหน้าเข้าสู่ระบบนักศึกษา</a>
   </main>
-  <script type="module" src="admin-login.js"></script>
-</body></html>
+  <script>
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const form = document.getElementById('adminLogin');
+    const message = document.getElementById('message');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      message.textContent = 'กำลังตรวจสอบบัญชี...';
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const { data, error } = await client.functions.invoke('admin-login', {
+        body: { username, password }
+      });
+      if (error || !data?.access_token || !data?.refresh_token) {
+        message.textContent = data?.error || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง หรือบัญชีไม่มีสิทธิ์แอดมิน';
+        return;
+      }
+      const { error: sessionError } = await client.auth.setSession({
+        access_token: data.access_token, refresh_token: data.refresh_token
+      });
+      if (sessionError) { message.textContent = 'เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง'; return; }
+      window.location.href = 'admin.html';
+    });
+  </script>
+</body>
+</html>
